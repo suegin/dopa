@@ -1,0 +1,13 @@
+node_modules/
+www/
+docs/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/Pods/
+ios/DerivedData/
+*.p8
+.DS_Store
+source/dist/
+tools/shots/
+__pycache__/

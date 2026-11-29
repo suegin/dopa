@@ -1,0 +1,20 @@
+{
+  "name": "dopadopa-fever-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ドパドパFEVER∞ iPhone app (Capacitor)",
+  "scripts": {
+    "prepare-web": "node tools/prepare.mjs",
+    "sync": "node tools/prepare.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/preferences": "8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ドパドパFEVER∞</title>
+<style>html,body{margin:0;height:100%;background:#1a0638}</style>
+</head><body>
+<script>
+/* Boot loader: starts the newest game version it has.
+   - game.html bundled in the app (works offline)
+   - or a newer game.html downloaded earlier from UPDATE_URL (saved in localStorage "dpUpd") */
+(function(){
+  var BUNDLED=__BUNDLED__, UPDATE_URL=__URL__;
+  function run(html,src,v){
+    window.__DPBOOT={v:v,src:src,bundled:BUNDLED,url:UPDATE_URL};
+    var cap=window.Capacitor;
+    document.open();document.write(html);document.close();
+    if(!window.Capacitor&&cap)window.Capacitor=cap;
+  }
+  function bundled(){
+    var x=new XMLHttpRequest();x.open('GET','game.html');
+    x.onload=function(){run(x.responseText,'bundled',BUNDLED)};
+    x.onerror=function(){document.body.textContent='起動できませんでした'};x.send();
+  }
+  try{
+    var c=JSON.parse(localStorage.getItem('dpUpd')||'null'),bad=localStorage.getItem('dpTry');
+    if(c&&(c.v<=BUNDLED||String(c.v)===bad||!c.html||c.html.indexOf('</html>')<0)){localStorage.removeItem('dpUpd');c=null}
+    if(c){localStorage.setItem('dpTry',String(c.v));run(c.html,'update',c.v);return}
+  }catch(e){}
+  bundled();
+})();
+</script>
+</body></html>

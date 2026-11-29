@@ -1,0 +1,6 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+# シェルスクリプトはWindowsで取り出してもLFのまま（CRLFだとMac・Linuxで動かない）
+*.sh text eol=lf
+# PowerShellスクリプトはWindows向けにCRLF
+*.ps1 text eol=crlf

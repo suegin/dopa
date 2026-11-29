@@ -1,0 +1,10 @@
+{
+  "appId": "com.dopadopa.fever",
+  "appName": "ドパドパFEVER∞",
+  "webDir": "www",
+  "ios": {
+    "backgroundColor": "#1a0638",
+    "contentInset": "never",
+    "scrollEnabled": false
+  }
+}
